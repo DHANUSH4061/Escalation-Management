@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="650" viewBox="0 0 1280 650" role="img" aria-labelledby="title description">
+  <title id="title">Escalation Management end-to-end workflow</title>
+  <desc id="description">Users sign in, reporters submit issues, the API stores and checks them, then handlers or escalation managers process the queues.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e95420"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #211a15; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: 1px; }
+      .subtitle { font-size: 15px; fill: #75685d; }
+      .card { fill: #fffdf9; stroke: #e7d8ca; stroke-width: 2; }
+      .accent { fill: #e95420; }
+      .label { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #75685d; }
+      .step { font-size: 12px; font-weight: 700; fill: #c94317; letter-spacing: 1px; }
+      .link { fill: none; stroke: #e95420; stroke-width: 3; marker-end: url(#arrow); }
+      .link-secondary { fill: none; stroke: #b7a696; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="650" rx="22" fill="#fbf5ed"/>
+  <text class="title" x="48" y="52">END-TO-END WORKFLOW</text>
+  <text class="subtitle" x="48" y="80">From account access to issue resolution by the correct role.</text>
+
+  <path class="link" d="M290 190H330"/>
+  <path class="link" d="M590 190H630"/>
+  <path class="link" d="M890 190H930"/>
+  <path class="link-secondary" d="M1060 265V325H420V365"/>
+  <path class="link-secondary" d="M1060 265V325H860V365"/>
+
+  <rect class="card" x="40" y="125" width="250" height="130" rx="15"/>
+  <rect class="accent" x="40" y="125" width="8" height="130" rx="4"/>
+  <text class="step" x="68" y="156">01 / SIGN IN</text>
+  <text class="label" x="68" y="190">User account</text>
+  <text class="detail" x="68" y="218">Register with a role, then</text>
+  <text class="detail" x="68" y="238">sign in to receive a JWT.</text>
+
+  <rect class="card" x="330" y="125" width="260" height="130" rx="15"/>
+  <rect class="accent" x="330" y="125" width="8" height="130" rx="4"/>
+  <text class="step" x="358" y="156">02 / CREATE</text>
+  <text class="label" x="358" y="190">Reporter submits issue</text>
+  <text class="detail" x="358" y="218">Title, description,</text>
+  <text class="detail" x="358" y="238">severity from 1 to 5.</text>
+
+  <rect class="card" x="630" y="125" width="260" height="130" rx="15"/>
+  <rect class="accent" x="630" y="125" width="8" height="130" rx="4"/>
+  <text class="step" x="658" y="156">03 / VALIDATE + STORE</text>
+  <text class="label" x="658" y="190">Express API</text>
+  <text class="detail" x="658" y="218">Checks JWT and reporter role;</text>
+  <text class="detail" x="658" y="238">saves the issue in MongoDB.</text>
+
+  <rect class="card" x="930" y="125" width="260" height="140" rx="15"/>
+  <rect class="accent" x="930" y="125" width="8" height="140" rx="4"/>
+  <text class="step" x="958" y="156">04 / CHECK + ROUTE</text>
+  <text class="label" x="958" y="190">Escalation sweep</text>
+  <text class="detail" x="958" y="218">Issue is routed to the handler</text>
+  <text class="detail" x="958" y="240">or manager queue.</text>
+
+  <rect class="card" x="220" y="365" width="400" height="145" rx="15"/>
+  <rect class="accent" x="220" y="365" width="8" height="145" rx="4"/>
+  <text class="step" x="250" y="398">NOT ESCALATED</text>
+  <text class="label" x="250" y="434">Handler queue</text>
+  <text class="detail" x="250" y="462">GET /api/issues/open</text>
+  <text class="detail" x="250" y="486">Update status with PATCH /:id/status.</text>
+
+  <rect class="card" x="660" y="365" width="400" height="145" rx="15"/>
+  <rect class="accent" x="660" y="365" width="8" height="145" rx="4"/>
+  <text class="step" x="690" y="398">ESCALATED</text>
+  <text class="label" x="690" y="434">Escalation manager queue</text>
+  <text class="detail" x="690" y="462">GET /api/issues/escalated</text>
+  <text class="detail" x="690" y="486">Resolve with PATCH /:id/resolve.</text>
+
+  <rect x="220" y="550" width="840" height="54" rx="12" fill="#f3e5d7"/>
+  <text class="detail" x="255" y="583">Every protected action is role-checked by the API and saved to MongoDB.</text>
+</svg>

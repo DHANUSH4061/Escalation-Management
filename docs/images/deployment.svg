@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title description">
+  <title id="title">Manual Render deployment architecture</title>
+  <desc id="description">A browser loads the React static site from Render, which calls the Express web service. The API connects to MongoDB Atlas.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e95420"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #211a15; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: 1px; }
+      .subtitle { font-size: 15px; fill: #75685d; }
+      .card { fill: #fffdf9; stroke: #e7d8ca; stroke-width: 2; }
+      .accent { fill: #e95420; }
+      .label { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #75685d; }
+      .tag { font-size: 12px; font-weight: 700; fill: #c94317; letter-spacing: .5px; }
+      .link { fill: none; stroke: #e95420; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="510" rx="22" fill="#fbf5ed"/>
+  <text class="title" x="48" y="52">DEPLOYMENT ARCHITECTURE</text>
+  <text class="subtitle" x="48" y="80">Manual Render setup with MongoDB Atlas; this repository has no deployment manifest.</text>
+
+  <path class="link" d="M230 255H300"/>
+  <path class="link" d="M620 255H690"/>
+  <path class="link" d="M960 255H1030"/>
+
+  <rect class="card" x="40" y="205" width="190" height="100" rx="15"/>
+  <text class="label" x="78" y="247">Browser</text>
+  <text class="detail" x="78" y="276">Reporter / handler / manager</text>
+
+  <rect class="card" x="300" y="145" width="320" height="220" rx="15"/>
+  <rect class="accent" x="300" y="145" width="8" height="220" rx="4"/>
+  <text class="tag" x="330" y="180">RENDER STATIC SITE</text>
+  <text class="label" x="330" y="216">React + Vite frontend</text>
+  <text class="detail" x="330" y="250">Build: npm install &amp;&amp; npm run build</text>
+  <text class="detail" x="330" y="278">Publish: dist</text>
+  <text class="detail" x="330" y="306">VITE_API_URL points to API origin</text>
+  <text class="detail" x="330" y="334">SPA fallback: /* to /index.html</text>
+
+  <rect class="card" x="690" y="145" width="270" height="220" rx="15"/>
+  <rect class="accent" x="690" y="145" width="8" height="220" rx="4"/>
+  <text class="tag" x="720" y="180">RENDER WEB SERVICE</text>
+  <text class="label" x="720" y="216">Node.js + Express API</text>
+  <text class="detail" x="720" y="250">Build: npm install</text>
+  <text class="detail" x="720" y="278">Start: node server.js</text>
+  <text class="detail" x="720" y="306">MONGO_URI + JWT_SECRET</text>
+  <text class="detail" x="720" y="334">PORT supplied by Render</text>
+
+  <rect class="card" x="1030" y="205" width="150" height="100" rx="15"/>
+  <text class="label" x="1055" y="247">MongoDB</text>
+  <text class="detail" x="1055" y="276">Atlas cluster</text>
+
+  <rect x="300" y="415" width="660" height="52" rx="12" fill="#f3e5d7"/>
+  <text class="detail" x="330" y="447">Allow API network access to Atlas and set VITE_API_URL before building the frontend.</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800" role="img" aria-labelledby="title description">
+  <title id="title">Escalation rules and issue routing</title>
+  <desc id="description">On an API request, unresolved issues are checked by severity first, then by age. Matching issues go to the escalation manager; other issues stay in the handler queue.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e95420"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #211a15; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: 1px; }
+      .subtitle { font-size: 15px; fill: #75685d; }
+      .card { fill: #fffdf9; stroke: #e7d8ca; stroke-width: 2; }
+      .accent { fill: #e95420; }
+      .label { font-size: 17px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #75685d; }
+      .yesno { font-size: 13px; font-weight: 700; fill: #c94317; }
+      .link { fill: none; stroke: #e95420; stroke-width: 3; marker-end: url(#arrow); }
+      .diamond { fill: #fff0e5; stroke: #e95420; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect width="1100" height="800" rx="22" fill="#fbf5ed"/>
+  <text class="title" x="48" y="52">ESCALATION WORKFLOW</text>
+  <text class="subtitle" x="48" y="80">Severity is checked first; timeout is checked only when severity is below threshold.</text>
+
+  <path class="link" d="M540 165V205"/>
+  <path class="link" d="M540 270V305"/>
+  <path class="link" d="M690 372H790"/>
+  <path class="link" d="M540 440V485"/>
+  <path class="link" d="M690 552H790"/>
+  <path class="link" d="M540 620V675"/>
+  <path class="link" d="M1040 430H1060V675H1040"/>
+  <path class="link" d="M1040 555H1080V730H1040"/>
+
+  <rect class="card" x="375" y="105" width="330" height="60" rx="14"/>
+  <text class="label" x="413" y="142">Unresolved, not yet escalated</text>
+
+  <rect class="card" x="375" y="205" width="330" height="65" rx="14"/>
+  <rect class="accent" x="375" y="205" width="8" height="65" rx="4"/>
+  <text class="label" x="410" y="233">Check runs on API activity</text>
+  <text class="detail" x="410" y="255">Create, list, or status request</text>
+
+  <polygon class="diamond" points="540,305 690,372 540,440 390,372"/>
+  <text class="label" x="451" y="368">Severity >=</text>
+  <text class="label" x="470" y="391">threshold?</text>
+  <text class="yesno" x="720" y="358">YES</text>
+  <text class="yesno" x="555" y="463">NO</text>
+
+  <rect class="card" x="790" y="385" width="250" height="90" rx="14"/>
+  <rect class="accent" x="790" y="385" width="8" height="90" rx="4"/>
+  <text class="label" x="820" y="423">Mark SEVERITY</text>
+  <text class="detail" x="820" y="450">Set escalation fields</text>
+
+  <polygon class="diamond" points="540,485 690,552 540,620 390,552"/>
+  <text class="label" x="448" y="548">Age > timeout</text>
+  <text class="label" x="475" y="571">limit?</text>
+  <text class="yesno" x="720" y="538">YES</text>
+  <text class="yesno" x="555" y="645">NO</text>
+
+  <rect class="card" x="790" y="510" width="250" height="90" rx="14"/>
+  <rect class="accent" x="790" y="510" width="8" height="90" rx="4"/>
+  <text class="label" x="820" y="548">Mark TIMEOUT</text>
+  <text class="detail" x="820" y="575">Set escalation fields</text>
+
+  <rect class="card" x="390" y="675" width="300" height="75" rx="14"/>
+  <text class="label" x="425" y="707">Remain in handler queue</text>
+  <text class="detail" x="425" y="731">Checked again on later API activity</text>
+
+  <rect class="card" x="790" y="675" width="250" height="75" rx="14"/>
+  <text class="label" x="820" y="707">Manager queue</text>
+  <text class="detail" x="820" y="731">Manager reviews and resolves</text>
+</svg>

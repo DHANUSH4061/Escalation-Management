@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="540" viewBox="0 0 1280 540" role="img" aria-labelledby="title description">
+  <title id="title">Escalation Management application architecture</title>
+  <desc id="description">React frontend connects to Express authentication and issue routes, Mongoose models, MongoDB, and escalation rules.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#e95420"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #211a15; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: 1px; }
+      .subtitle { font-size: 15px; fill: #75685d; }
+      .card { fill: #fffdf9; stroke: #e7d8ca; stroke-width: 2; }
+      .accent { fill: #e95420; }
+      .label { font-size: 18px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #75685d; }
+      .link { fill: none; stroke: #e95420; stroke-width: 3; marker-end: url(#arrow); }
+      .link-secondary { fill: none; stroke: #b7a696; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="540" rx="22" fill="#fbf5ed"/>
+  <text class="title" x="48" y="52">APPLICATION ARCHITECTURE</text>
+  <text class="subtitle" x="48" y="80">Role-protected requests flow from the browser through the API to MongoDB.</text>
+
+  <path class="link" d="M270 263H330"/>
+  <path class="link-secondary" d="M540 235C580 235 585 150 620 150"/>
+  <path class="link" d="M540 278H620"/>
+  <path class="link-secondary" d="M850 150C900 150 900 228 940 228"/>
+  <path class="link" d="M850 278H940"/>
+  <path class="link-secondary" d="M735 338V392"/>
+  <path class="link-secondary" d="M850 427C895 427 900 310 940 300"/>
+  <path class="link" d="M1100 263H1130"/>
+
+  <rect class="card" x="50" y="205" width="220" height="116" rx="15"/>
+  <rect class="accent" x="50" y="205" width="8" height="116" rx="4"/>
+  <text class="label" x="78" y="250">React frontend</text>
+  <text class="detail" x="78" y="278">Vite + React Router</text>
+  <text class="detail" x="78" y="300">JWT on protected calls</text>
+
+  <rect class="card" x="330" y="205" width="210" height="116" rx="15"/>
+  <rect class="accent" x="330" y="205" width="8" height="116" rx="4"/>
+  <text class="label" x="358" y="250">Express API</text>
+  <text class="detail" x="358" y="278">/api/auth and /api/issues</text>
+  <text class="detail" x="358" y="300">JSON request / response</text>
+
+  <rect class="card" x="620" y="100" width="230" height="100" rx="15"/>
+  <rect class="accent" x="620" y="100" width="8" height="100" rx="4"/>
+  <text class="label" x="648" y="140">Auth routes</text>
+  <text class="detail" x="648" y="168">Register, bcrypt, JWT login</text>
+
+  <rect class="card" x="620" y="225" width="230" height="113" rx="15"/>
+  <rect class="accent" x="620" y="225" width="8" height="113" rx="4"/>
+  <text class="label" x="648" y="266">JWT + role checks</text>
+  <text class="detail" x="648" y="294">protect and authorize</text>
+  <text class="detail" x="648" y="316">Issue routes</text>
+
+  <rect class="card" x="620" y="392" width="230" height="70" rx="15"/>
+  <rect class="accent" x="620" y="392" width="8" height="70" rx="4"/>
+  <text class="label" x="648" y="423">Escalation rules</text>
+  <text class="detail" x="648" y="447">Severity and timeout sweep</text>
+
+  <rect class="card" x="940" y="205" width="160" height="116" rx="15"/>
+  <rect class="accent" x="940" y="205" width="8" height="116" rx="4"/>
+  <text class="label" x="963" y="250">Mongoose</text>
+  <text class="detail" x="963" y="278">User + Issue</text>
+  <text class="detail" x="963" y="300">models</text>
+
+  <rect class="card" x="1130" y="205" width="125" height="116" rx="15"/>
+  <rect class="accent" x="1130" y="205" width="8" height="116" rx="4"/>
+  <text class="label" x="1151" y="250">MongoDB</text>
+  <text class="detail" x="1151" y="278">users</text>
+  <text class="detail" x="1151" y="300">issues</text>
+
+  <text class="detail" x="282" y="248">API calls</text>
+  <text class="detail" x="871" y="412">updates issue</text>
+</svg>
