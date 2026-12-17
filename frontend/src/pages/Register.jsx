@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiRequest } from "../api";
+import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 
 export default function Register() {
   const navigate = useNavigate();
+  const { register } = useAuth();
   const [form, setForm] = useState({ name: "", email: "", password: "", role: "REPORTER" });
   const [error, setError] = useState("");
 
@@ -12,11 +13,8 @@ export default function Register() {
     event.preventDefault();
     setError("");
     try {
-      await apiRequest("/api/auth/register", {
-        method: "POST",
-        body: JSON.stringify(form),
-      });
-      navigate("/login");
+      await register(form);
+      navigate(form.role === "REPORTER" ? "/reporter" : form.role === "HANDLER" ? "/handler" : "/escalation");
     } catch (err) {
       setError(err.message);
     }

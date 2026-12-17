@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { apiRequest } from "../api";
+import { useAuth } from "../context/AuthContext";
 import AuthLayout from "../components/AuthLayout";
 
 export default function Login() {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
 
@@ -12,14 +13,9 @@ export default function Login() {
     event.preventDefault();
     setError("");
     try {
-      const data = await apiRequest("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify(form),
-      });
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("role", data.role);
-      localStorage.setItem("name", data.name);
-      navigate(data.role === "REPORTER" ? "/reporter" : data.role === "HANDLER" ? "/handler" : "/escalation");
+      const data = await login(form.email, form.password);
+      const role = data.user.role;
+      navigate(role === "REPORTER" ? "/reporter" : role === "HANDLER" ? "/handler" : "/escalation");
     } catch (err) {
       setError(err.message);
     }

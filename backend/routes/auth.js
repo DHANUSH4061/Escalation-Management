@@ -2,9 +2,23 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
+const { protect } = require("../middleware/auth");
 
 const router = express.Router();
 const ROLES = ["REPORTER", "HANDLER", "ESCALATION_MANAGER"];
+
+const publicUser = (user) => ({
+  id: user._id,
+  name: user.name,
+  email: user.email,
+  role: user.role,
+});
+
+const makeToken = (user) => jwt.sign(
+  { id: user._id, role: user.role, name: user.name },
+  process.env.JWT_SECRET,
+  { expiresIn: "1d" }
+);
 
 router.post("/register", async (req, res) => {
   try {
@@ -17,7 +31,13 @@ router.post("/register", async (req, res) => {
 
     const hashed = await bcrypt.hash(password, 10);
     const user = await User.create({ name, email, password: hashed, role });
-    res.status(201).json({ message: "Registered", userId: user._id });
+    const token = makeToken(user);
+    res.status(201).json({
+      success: true,
+      message: "Registered successfully",
+      token,
+      user: publicUser(user),
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
   }
@@ -31,14 +51,25 @@ router.post("/login", async (req, res) => {
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({ message: "Invalid email or password" });
     }
-    const token = jwt.sign(
-      { id: user._id, role: user.role, name: user.name },
-      process.env.JWT_SECRET,
-      { expiresIn: "1d" }
-    );
-    res.json({ token, role: user.role, name: user.name });
+    const token = makeToken(user);
+    res.json({
+      success: true,
+      message: "Login successful",
+      token,
+      user: publicUser(user),
+    });
   } catch (err) {
     res.status(500).json({ message: err.message });
+  }
+});
+
+router.get("/me", protect, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password");
+    if (!user) return res.status(401).json({ success: false, message: "User no longer exists" });
+    res.json({ success: true, user: publicUser(user) });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
   }
 });
 

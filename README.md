@@ -84,6 +84,7 @@ Protected endpoints require `Authorization: Bearer <token>`.
 | --- | --- | --- | --- |
 | `POST` | `/api/auth/register` | Public | Create an account with a supported role. |
 | `POST` | `/api/auth/login` | Public | Sign in and receive a JWT. |
+| `GET` | `/api/auth/me` | Protected | Get the authenticated user. |
 | `POST` | `/api/issues` | `REPORTER` | Create an issue. |
 | `GET` | `/api/issues/my` | `REPORTER` | List the reporter's own issues. |
 | `GET` | `/api/issues/open` | `HANDLER` | List unresolved, non-escalated issues. |

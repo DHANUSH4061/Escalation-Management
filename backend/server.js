@@ -19,6 +19,15 @@ app.get("/health", (_req, res) => {
     status: connected ? "ok" : "unavailable",
     database: connected ? "connected" : "disconnected",
   });
+
+  app.get("/api/health", (_req, res) => {
+    const connected = mongoose.connection.readyState === 1;
+    res.status(connected ? 200 : 503).json({
+      success: true,
+      status: connected ? "ok" : "unavailable",
+      database: connected ? "connected" : "disconnected",
+    });
+  });
 });
 
 app.use((req, res, next) => {
