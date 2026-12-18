@@ -9,10 +9,19 @@ const router = express.Router();
 router.post("/", protect, authorize("REPORTER"), async (req, res) => {
   try {
     const { title, description, severity } = req.body;
+    if (typeof title !== "string" || !title.trim()) {
+      return res.status(400).json({ message: "Title is required" });
+    }
+    if (typeof description !== "string" || !description.trim()) {
+      return res.status(400).json({ message: "Description is required" });
+    }
+    if (!Number.isInteger(Number(severity)) || Number(severity) < 1 || Number(severity) > 5) {
+      return res.status(400).json({ message: "Severity must be an integer from 1 to 5" });
+    }
     const issue = await Issue.create({
-      title,
-      description,
-      severity,
+      title: title.trim(),
+      description: description.trim(),
+      severity: Number(severity),
       createdBy: req.user.id,
     });
     await sweepEscalations(); // applies the severity rule immediately
@@ -37,7 +46,11 @@ router.get("/my", protect, authorize("REPORTER"), async (req, res) => {
 router.get("/open", protect, authorize("HANDLER"), async (req, res) => {
   try {
     await sweepEscalations();
-    const issues = await Issue.find({ escalated: false, status: { $ne: "RESOLVED" } })
+    const issues = await Issue.find({
+      escalated: false,
+      status: { $ne: "RESOLVED" },
+      $or: [{ assignedTo: null }, { assignedTo: req.user.id }],
+    })
       .sort({ createdAt: -1 });
     res.json(issues);
   } catch (err) {
@@ -66,12 +79,22 @@ router.patch("/:id/status", protect, authorize("HANDLER"), async (req, res) => {
     if (issue.status === "RESOLVED") {
       return res.status(400).json({ message: "Issue is already resolved" });
     }
+    if (issue.assignedTo && issue.assignedTo.toString() !== req.user.id) {
+      return res.status(403).json({ message: "This issue is assigned to another handler" });
+    }
 
     issue.status = status;
     if (!issue.assignedTo) issue.assignedTo = req.user.id;
+    if (status === "RESOLVED") {
+      issue.resolvedAt = new Date();
+      issue.resolvedBy = req.user.id;
+    }
     await issue.save();
     res.json(issue);
   } catch (err) {
+    if (err.name === "CastError") {
+      return res.status(400).json({ message: "Invalid issue ID" });
+    }
     res.status(500).json({ message: err.message });
   }
 });
@@ -100,9 +123,14 @@ router.patch("/:id/resolve", protect, authorize("ESCALATION_MANAGER"), async (re
     }
 
     issue.status = "RESOLVED";
+    issue.resolvedAt = new Date();
+    issue.resolvedBy = req.user.id;
     await issue.save();
     res.json(issue);
   } catch (err) {
+    if (err.name === "CastError") {
+      return res.status(400).json({ message: "Invalid issue ID" });
+    }
     res.status(500).json({ message: err.message });
   }
 });

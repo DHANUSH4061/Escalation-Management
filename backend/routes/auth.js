@@ -23,14 +23,27 @@ const makeToken = (user) => jwt.sign(
 router.post("/register", requireJwtSecret, async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
+    if (typeof name !== "string" || !name.trim()) {
+      return res.status(400).json({ message: "Name is required" });
+    }
+    if (typeof email !== "string" || !email.trim() || !email.includes("@")) {
+      return res.status(400).json({ message: "Valid email is required" });
+    }
+    if (typeof password !== "string" || !password) {
+      return res.status(400).json({ message: "Password is required" });
+    }
+    if (password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters" });
+    }
     if (!ROLES.includes(role)) {
       return res.status(400).json({ message: "Role must be REPORTER, HANDLER, or ESCALATION_MANAGER" });
     }
-    const exists = await User.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    const exists = await User.findOne({ email: normalizedEmail });
     if (exists) return res.status(400).json({ message: "Email already registered" });
 
     const hashed = await bcrypt.hash(password, 10);
-    const user = await User.create({ name, email, password: hashed, role });
+    const user = await User.create({ name: name.trim(), email: normalizedEmail, password: hashed, role });
     const token = makeToken(user);
     res.status(201).json({
       success: true,
@@ -47,7 +60,10 @@ router.post("/register", requireJwtSecret, async (req, res) => {
 router.post("/login", requireJwtSecret, async (req, res) => {
   try {
     const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    if (typeof email !== "string" || typeof password !== "string") {
+      return res.status(400).json({ message: "Email and password are required" });
+    }
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res.status(401).json({ message: "Invalid email or password" });
     }

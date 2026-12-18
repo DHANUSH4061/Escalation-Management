@@ -23,6 +23,9 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && !error.config?.skipAuthRedirect && unauthorizedHandler) {
       unauthorizedHandler();
     }
+    if (!error.response) {
+      error.message = "Unable to reach the backend. Check that the API is running and VITE_API_URL is configured correctly.";
+    }
     return Promise.reject(error);
   }
 );

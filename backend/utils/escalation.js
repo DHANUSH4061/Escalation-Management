@@ -1,7 +1,20 @@
 const Issue = require("../models/Issue");
+const getEscalationConfig = () => {
+  const threshold = Number(process.env.SEVERITY_THRESHOLD);
+  const escalationMinutes = Number(process.env.ESCALATION_MINUTES);
+
+  return {
+    threshold: Number.isFinite(threshold) && threshold >= 1 && threshold <= 5
+      ? threshold
+      : 4,
+    limitMs: (Number.isFinite(escalationMinutes) && escalationMinutes >= 0
+      ? escalationMinutes
+      : 2) * 60 * 1000,
+  };
+};
+
 const sweepEscalations = async () => {
-  const threshold = Number(process.env.SEVERITY_THRESHOLD || 4);
-  const limitMs = Number(process.env.ESCALATION_MINUTES || 2) * 60 * 1000;
+  const { threshold, limitMs } = getEscalationConfig();
 
   const candidates = await Issue.find({ escalated: false, status: { $ne: "RESOLVED" } });
 

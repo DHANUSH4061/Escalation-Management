@@ -74,7 +74,7 @@ The backend checks unresolved issues that have not already been escalated. It fi
 
 ![Escalation workflow](./docs/images/escalation-workflow.svg)
 
-Checks run during issue creation and issue list or status requests; there is no background scheduler. The manager queue only returns unresolved escalated issues, and handlers cannot update escalated issues.
+The backend runs a persisted database sweep at startup and periodically according to `ESCALATION_SWEEP_INTERVAL_MS`. Checks also run during issue creation and issue list or status requests, so escalation remains reflected immediately even without waiting for the timer. The manager queue only returns unresolved escalated issues, and handlers cannot update escalated issues.
 
 ## API endpoints
 
@@ -92,6 +92,8 @@ Protected endpoints require `Authorization: Bearer <token>`.
 | `PATCH` | `/api/issues/:id/status` | `HANDLER` | Set an issue to `IN_PROGRESS` or `RESOLVED`. |
 | `GET` | `/api/issues/escalated` | `ESCALATION_MANAGER` | List unresolved escalated issues. |
 | `PATCH` | `/api/issues/:id/resolve` | `ESCALATION_MANAGER` | Resolve an escalated issue. |
+| `GET` | `/api/docs` | Public | Open Swagger UI API documentation. |
+| `GET` | `/api/docs.json` | Public | Download the generated OpenAPI 3 specification. |
 
 ## Database collections
 
@@ -100,7 +102,7 @@ Mongoose stores application data in the `users` and `issues` collections.
 | Collection | Fields |
 | --- | --- |
 | `users` | `name`, unique `email`, bcrypt-hashed `password`, and `role` (`REPORTER`, `HANDLER`, or `ESCALATION_MANAGER`). |
-| `issues` | `title`, `description`, `severity` (1–5), `status`, `createdBy`, optional `assignedTo`, `escalated`, `escalatedAt`, `escalationReason`, and timestamps. |
+| `issues` | `title`, `description`, `severity` (1–5), `status`, `createdBy`, optional `assignedTo`, `escalated`, `escalatedAt`, `escalationReason`, `resolvedAt`, `resolvedBy`, and timestamps. |
 
 ## Run locally
 
@@ -144,6 +146,12 @@ By default, Vite serves the frontend at `http://localhost:5173` and the API at `
 ## Deployment
 
 This repository does not include a deployment manifest. The following is a manual Render setup; other hosting providers need equivalent build settings and environment variables.
+
+### Submission URLs
+
+- Live frontend: _Add the deployed frontend URL here._
+- Live backend: _Add the deployed backend URL here._
+- Swagger UI: _Add the deployed backend URL followed by `/api/docs`._
 
 ### Prepare the database
 
@@ -193,6 +201,8 @@ After deployment, open the static site's URL and verify that sign-in and the rol
 | `JWT_SECRET` | Secret used to sign tokens | Set a private random value |
 | `SEVERITY_THRESHOLD` | Severity at or above which an issue is escalated | `4` |
 | `ESCALATION_MINUTES` | Unresolved issue age before timeout escalation | `2` |
+| `ESCALATION_SWEEP_INTERVAL_MS` | Automatic escalation sweep interval | `60000` |
+| `PUBLIC_API_URL` | Public API URL displayed in Swagger | `http://localhost:5050` |
 | `VITE_API_URL` | API base URL used by the frontend | `http://localhost:5050` |
 
 Never commit `.env` files, database credentials, or JWT secrets.

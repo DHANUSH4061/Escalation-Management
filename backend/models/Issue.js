@@ -14,6 +14,8 @@ const issueSchema = new mongoose.Schema(
     assignedTo: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     escalated: { type: Boolean, default: false },
     escalatedAt: { type: Date, default: null },
+    resolvedAt: { type: Date, default: null },
+    resolvedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: null },
     escalationReason: {
       type: String,
       enum: ["SEVERITY", "TIMEOUT", null],
