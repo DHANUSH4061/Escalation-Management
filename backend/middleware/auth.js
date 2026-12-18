@@ -1,5 +1,17 @@
 const jwt = require("jsonwebtoken");
+
+const requireJwtSecret = (_req, res, next) => {
+  if (!process.env.JWT_SECRET) {
+    return res.status(503).json({ message: "Authentication is not configured" });
+  }
+  next();
+};
+
 const protect = (req, res, next) => {
+  if (!process.env.JWT_SECRET) {
+    return res.status(503).json({ message: "Authentication is not configured" });
+  }
+
   const header = req.headers.authorization;
   if (!header || !header.startsWith("Bearer ")) {
     return res.status(401).json({ message: "No token, access denied" });
@@ -18,4 +30,4 @@ const authorize = (...roles) => (req, res, next) => {
   next();
 };
 
-module.exports = { protect, authorize };
+module.exports = { protect, authorize, requireJwtSecret };

@@ -82,6 +82,7 @@ Protected endpoints require `Authorization: Bearer <token>`.
 
 | Method | Endpoint | Access | Description |
 | --- | --- | --- | --- |
+| `GET` | `/api/health` | Public | Check API and database status. |
 | `POST` | `/api/auth/register` | Public | Create an account with a supported role. |
 | `POST` | `/api/auth/login` | Public | Sign in and receive a JWT. |
 | `GET` | `/api/auth/me` | Protected | Get the authenticated user. |

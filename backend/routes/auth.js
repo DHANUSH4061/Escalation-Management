@@ -2,7 +2,7 @@ const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/user");
-const { protect } = require("../middleware/auth");
+const { protect, requireJwtSecret } = require("../middleware/auth");
 
 const router = express.Router();
 const ROLES = ["REPORTER", "HANDLER", "ESCALATION_MANAGER"];
@@ -20,7 +20,7 @@ const makeToken = (user) => jwt.sign(
   { expiresIn: "1d" }
 );
 
-router.post("/register", async (req, res) => {
+router.post("/register", requireJwtSecret, async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
     if (!ROLES.includes(role)) {
@@ -44,7 +44,7 @@ router.post("/register", async (req, res) => {
 });
 
 
-router.post("/login", async (req, res) => {
+router.post("/login", requireJwtSecret, async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });

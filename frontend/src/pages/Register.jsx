@@ -16,7 +16,7 @@ export default function Register() {
       await register(form);
       navigate(form.role === "REPORTER" ? "/reporter" : form.role === "HANDLER" ? "/handler" : "/escalation");
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message);
     }
   };
 
